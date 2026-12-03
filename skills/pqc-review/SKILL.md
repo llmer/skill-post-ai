@@ -3,7 +3,7 @@ name: pqc-review
 description: Read-only post-quantum cryptography readiness review of a local codebase. Finds RSA, ECDSA, ECDH, and JWT usage, resolves whether the exact stack (Node, jose, Vercel, Cloudflare Workers, OpenSSL) supports ML-DSA and ML-KEM, runs safe local probes, and returns a compatibility decision with a rollout plan. Use when the user asks "are we quantum-safe", "is this PQC ready", "can we migrate our JWT to ML-DSA", "does our TLS support X25519MLKEM768", or wants a NIST PQC (FIPS 203/204/205) readiness check for app signing, public-key encryption, key generation, or TLS. For a tracked migration with a policy file, release evidence, and a CI gate, use post-ai. Not for general crypto bug hunting such as nonce reuse, password hashing, or weak cipher modes.
 license: MIT
 metadata:
-  author: llmer
+  author: LLMer
   version: "0.2.0"
 ---
 

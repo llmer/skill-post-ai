@@ -3,7 +3,7 @@ name: post-ai
 description: Plan, implement, and release-gate post-quantum cryptography migrations with a team-owned policy and evidence files. Use when the user says "post-quantum", "PQC", "quantum-safe", "harvest now, decrypt later", "crypto agility", "cryptographic inventory", or "CBOM"; wants to move TLS to hybrid X25519MLKEM768 (ML-KEM, FIPS 203) or JWTs and signatures to ML-DSA (FIPS 204); needs a CI gate that proves a cryptographic control for a specific release; or asks whether a cryptographic advisory affects their project. For a one-off, read-only readiness scan of a single codebase, use pqc-review. Not for general crypto bug hunting such as nonce reuse, password hashing, or weak cipher modes.
 license: MIT
 metadata:
-  author: llmer
+  author: LLMer
   version: "0.2.0"
 ---
 
