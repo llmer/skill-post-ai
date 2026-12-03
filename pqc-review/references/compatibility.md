@@ -1,0 +1,18 @@
+# Compatibility guidance
+
+## Application cryptography
+
+- [NIST PQC standards](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/) define ML-KEM in FIPS 203 for key establishment, and ML-DSA and SLH-DSA in FIPS 204 and 205 for signatures. For public-key encryption, identify the existing message format and use an interoperable protocol or envelope construction. Plan decryption of existing ciphertext, rotation, and rollback before cutover.
+- [OpenSSL random](https://docs.openssl.org/master/man1/openssl-rand/) generates random bytes, while [OpenSSL key generation](https://docs.openssl.org/3.5/man1/openssl-genpkey/) supports multiple asymmetric purposes. Trace the caller or consumer before recommending an algorithm.
+
+## JWT and runtime compatibility
+
+- Confirm all issuers, verifiers, and intermediaries. Check the exact library release for key import, signature verification, algorithm allowlisting, and remote JWKS filtering. [jose 6.1.0](https://github.com/panva/jose/releases/tag/v6.1.0) added ML-DSA algorithm identifiers. A provider-managed verifier or JWK loader has its own support requirements.
+- [Node 24.7.0 Web Crypto](https://nodejs.org/download/release/v24.7.0/docs/api/webcrypto.html) added ML-DSA. [Vercel Node versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) documents that build and function patch versions may differ. Read `process.version` in the relevant deployed function when possible. [Workers Web Crypto modern algorithms](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#web-crypto-modern-algorithms) documents the opt-in flag. Resolve the selected Wrangler config or environment and confirm support in the deployed Worker or its preview.
+- [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html#section-5) specifies JWS identifiers, key formats, and signature sizes. The base64url signature segments alone are 3,227, 4,412, and 6,170 characters for ML-DSA-44, ML-DSA-65, and ML-DSA-87 respectively. Measure a representative token and the full header or cookie using synthetic claims. A JWT carried in a path with a 4,096-byte limit rules out ML-DSA-65 and ML-DSA-87 before headers or claims. Consider a server-side or opaque session when the measured token budget rules out the signing profile.
+- Stage consumer changes first. Verify the expected issuer, audience, expiry, algorithm, and key ID with a new token and verify that modified tokens are rejected. For a planned overlap, use a key- and issuer-bound allowlist and explicit retirement conditions for legacy tokens. Repeat the tests with the actual key distribution and transport before changing the producer.
+
+## Public TLS
+
+- [Vercel's TLS announcement](https://vercel.com/changelog/post-quantum-crypto) and [Cloudflare's product status](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/) describe provider capabilities. Check the edge, origin, and other relevant hops independently.
+- For a supplied hostname, an [OpenSSL client](https://docs.openssl.org/3.5/man1/openssl-s_client/) with hybrid group support can attempt one TLS handshake with `openssl s_client -connect <host>:443 -servername <host> -verify_hostname <host> -verify_return_error -tls1_3 -groups X25519MLKEM768 -brief` using empty input. Confirm that the command reports the expected negotiated group and verify status. Record local OpenSSL version and endpoint. Retry only if needed to distinguish local client support from remote behavior. Key exchange evidence covers the tested hop. Certificate signatures and an inaccessible origin require their own evidence.

@@ -1,0 +1,11 @@
+{
+  "name": "sample-cloudflare-jwt",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["webcrypto_modern_algorithms"],
+  "env": {
+    "preview": { "name": "sample-cloudflare-jwt-preview" },
+    // The production override replaces the inherited flags.
+    "production": { "compatibility_flags": ["nodejs_compat"], },
+  },
+}
