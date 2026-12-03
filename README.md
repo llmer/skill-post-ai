@@ -1,20 +1,34 @@
-# Post-quantum readiness skill
+# Post-AI
 
-[`pqc-review`](skills/pqc-review/SKILL.md) is an Agent Skill for inspecting a repository, resolving compatibility, and writing a NIST PQC migration plan.
+Security release reviews for builders shipping software with AI. Trace who can reach sensitive data or actions, decide what needs fixing before release, and verify the proposed change with evidence from your project.
 
 ## Install
 
 Run from the project you want to review.
 
 ```sh
+npx skills add llmer/skill-post-ai --skill post-ai
+```
+
+Choose your agent when prompted. Ask it to review an app, a release diff, or a specific path. [`post-ai`](skills/post-ai/SKILL.md) covers application and deployment security, shipped AI features, and cryptographic migration. It loads guidance for the paths it finds in your project.
+
+For a focused post-quantum migration, install [`pqc-review`](skills/pqc-review/SKILL.md) independently.
+
+```sh
 npx skills add llmer/skill-post-ai --skill pqc-review
 ```
 
-Choose your agent when prompted, then ask it to review the repository for post-quantum readiness. For manual installation, copy the `skills/pqc-review/` directory into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+For manual installation, copy the chosen skill folder from `skills/` into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+
+## Try it
+
+- “Review this release diff for security. What would you fix before shipping?”
+- “Trace what the model can cause this workflow to send, write, or disclose.”
+- “Can these JWT issuers and verifiers move to ML-DSA on the runtimes we actually use?”
 
 ## Run locally
 
-The scanner runs offline with Python 3.11+. The Node probe uses throwaway keys. Its optional JWT mode loads `jose` from the selected project's installed dependencies, so use a trusted installation.
+The PQC scanner runs offline with Python 3.11+. The Node probe uses throwaway keys. Its optional JWT mode loads `jose` from the selected project's installed dependencies, so use a trusted installation.
 
 ```sh
 python3 skills/pqc-review/scripts/review.py samples/vercel-jwt
@@ -23,6 +37,7 @@ python3 skills/pqc-review/scripts/review.py samples/random-token
 node skills/pqc-review/scripts/probe.mjs
 node skills/pqc-review/scripts/probe.mjs --jose-project path/to/project
 python3 -m unittest discover -s tests -v
+node --test samples/agent-draft/reply.test.mjs
 ```
 
-The Vercel sample exercises runtime version and JWT cookie size. The Cloudflare sample exercises environment-specific flags and remote JWKS. The token sample covers secure randomness and symmetric authentication. The samples are local fixtures. Deployment observations require access to the corresponding runtime or preview.
+The local fixtures cover JWT cookies and runtime versions on Vercel, Worker flags and remote JWKS on Cloudflare, opaque tokens and HMAC, and a model draft workflow with separate delivery approval. Deployment observations require access to the corresponding runtime or preview.
