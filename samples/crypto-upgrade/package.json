@@ -1,0 +1,6 @@
+{
+  "name": "post-ai-crypto-upgrade-sample",
+  "private": true,
+  "type": "module",
+  "dependencies": { "jose": "6.1.3" }
+}

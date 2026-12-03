@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "id": "example-rs256-review",
+  "source": "https://csrc.nist.gov/pubs/ir/8547/final",
+  "kind": "jwt-signing",
+  "algorithms": ["RS256"]
+}

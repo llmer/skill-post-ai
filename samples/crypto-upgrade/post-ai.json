@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "project": "demo-api",
+  "max_evidence_age_hours": 24,
+  "assets": [
+    {
+      "id": "session-signing",
+      "kind": "jwt-signing",
+      "purpose": "Sign API session tokens and verify them using issuer-published keys.",
+      "owner": "identity-team",
+      "environment": "local",
+      "target": "demo-session-flow",
+      "priority": "high",
+      "current_algorithms": ["RS256"],
+      "required_algorithms": ["ML-DSA-65"],
+      "max_transport_bytes": 8192,
+      "require_legacy": true,
+      "enforce": true
+    },
+    {
+      "id": "public-edge",
+      "kind": "tls-key-agreement",
+      "purpose": "Protect the browser-to-edge HTTPS hop. The origin connection is a separate asset.",
+      "owner": "platform-team",
+      "environment": "preview",
+      "host": "edge.example.test",
+      "priority": "normal",
+      "required_algorithms": ["X25519MLKEM768"],
+      "enforce": false
+    }
+  ]
+}
