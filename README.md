@@ -1,15 +1,27 @@
 # Post-quantum readiness skill
 
-`pqc-review/` is an Agent Skill for inspecting a repository, resolving compatibility, and writing a NIST PQC migration plan. Copy the directory into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code, then ask the agent to review the repository for post-quantum readiness.
+[`pqc-review`](skills/pqc-review/SKILL.md) is an Agent Skill for inspecting a repository, resolving compatibility, and writing a NIST PQC migration plan.
+
+## Install
+
+Run from the project you want to review.
+
+```sh
+npx skills add llmer/skill-post-ai --skill pqc-review
+```
+
+Choose your agent when prompted, then ask it to review the repository for post-quantum readiness. For manual installation, copy the `skills/pqc-review/` directory into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+
+## Run locally
 
 The scanner runs offline with Python 3.11+. The Node probe uses throwaway keys. Its optional JWT mode loads `jose` from the selected project's installed dependencies, so use a trusted installation.
 
 ```sh
-python3 pqc-review/scripts/review.py samples/vercel-jwt
-python3 pqc-review/scripts/review.py samples/cloudflare-jwt
-python3 pqc-review/scripts/review.py samples/random-token
-node pqc-review/scripts/probe.mjs
-node pqc-review/scripts/probe.mjs --jose-project path/to/project
+python3 skills/pqc-review/scripts/review.py samples/vercel-jwt
+python3 skills/pqc-review/scripts/review.py samples/cloudflare-jwt
+python3 skills/pqc-review/scripts/review.py samples/random-token
+node skills/pqc-review/scripts/probe.mjs
+node skills/pqc-review/scripts/probe.mjs --jose-project path/to/project
 python3 -m unittest discover -s tests -v
 ```
 

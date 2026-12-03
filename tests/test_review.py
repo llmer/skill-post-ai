@@ -7,7 +7,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCAN = ROOT / "pqc-review/scripts/review.py"
+SCAN = ROOT / "skills/pqc-review/scripts/review.py"
 
 
 def scan(path):
