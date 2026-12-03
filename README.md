@@ -1,5 +1,7 @@
 # Post-AI
 
+[![skills.sh](https://skills.sh/b/llmer/skill-post-ai)](https://skills.sh/llmer/skill-post-ai)
+
 Upgrade the cryptography your software relies on. Inventory the paths that use it, plan a supported post-quantum migration, and verify the change for a specific release. Post-AI works as an agent skill and a local CLI for engineering teams.
 
 ## Install
@@ -57,3 +59,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 The discovery fixtures cover JWT cookies and runtime versions on Vercel, Worker flags and remote JWKS on Cloudflare, and opaque tokens and HMAC. Deployment verification uses the authorized target and environment identified in policy.
+
+## License
+
+[MIT](LICENSE)
